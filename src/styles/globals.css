@@ -17,6 +17,7 @@ body {
         opacity: 0;
         transform: translateY(30px);
     }
+
     100% {
         opacity: 1;
         transform: translateY(0);
@@ -27,6 +28,7 @@ body {
     0% {
         opacity: 0;
     }
+
     100% {
         opacity: 1;
     }
@@ -37,6 +39,7 @@ body {
         opacity: 0;
         transform: translateY(20px);
     }
+
     100% {
         opacity: 1;
         transform: translateY(0);
@@ -44,18 +47,24 @@ body {
 }
 
 @keyframes float {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translateY(0px);
     }
+
     50% {
         transform: translateY(-10px);
     }
 }
 
 @keyframes glow {
-    0%, 100% {
+
+    0%,
+    100% {
         box-shadow: 0px 0px 14px -1px #0057FF;
     }
+
     50% {
         box-shadow: 0px 0px 25px 2px #0057FF;
     }
@@ -108,7 +117,9 @@ body {
 .delay-1000 {
     animation-delay: 1000ms;
 }
-html, body {
+
+html,
+body {
     overflow-x: hidden !important;
 }
 
@@ -132,15 +143,19 @@ html {
     0% {
         background-position: -200% 0;
     }
+
     100% {
         background-position: 200% 0;
     }
 }
 
 @keyframes pulse-glow {
-    0%, 100% {
+
+    0%,
+    100% {
         box-shadow: 0 0 20px rgba(5, 195, 255, 0.3);
     }
+
     50% {
         box-shadow: 0 0 40px rgba(5, 195, 255, 0.6);
     }
@@ -150,9 +165,11 @@ html {
     0% {
         background-position: 0% 50%;
     }
+
     50% {
         background-position: 100% 50%;
     }
+
     100% {
         background-position: 0% 50%;
     }
@@ -179,4 +196,9 @@ html {
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+}
+
+/* Ẩn dãy nút tròn nhỏ ở dưới (dot indicators) */
+.flex.justify-center.mt-4.gap-1\.5.lg\:hidden {
+    display: none !important;
 }

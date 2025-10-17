@@ -71,14 +71,8 @@ const Web3IntroSection = () => {
   ];
 
   return (
-    <motion.section
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.2 }}
-      variants={container}
-      className="relative w-screen max-w-none min-h-screen flex flex-col overflow-hidden"
-    >
-      {/* Background Image - Optimized for all screen sizes */}
+    <section className="relative w-screen max-w-none min-h-screen flex flex-col overflow-hidden">
+      {/* ✅ Background Image luôn hiển thị (không bị animate) */}
       <div className="absolute inset-0 -z-10">
         <Image
           src="/image/home/Web3IntroSection.png"
@@ -93,13 +87,18 @@ const Web3IntroSection = () => {
             objectPosition: "center top",
           }}
         />
-        {/* Gradient overlay for better text readability on mobile */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40 md:hidden" />
       </div>
 
-      {/* Main Content */}
-      <div className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-6 lg:px-8 xl:px-12">
-        {/* Title - Optimized spacing for mobile */}
+      {/* ✅ Nội dung có animation */}
+      <motion.div
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={container}
+        className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-6 lg:px-8 xl:px-12"
+      >
+        {/* Title */}
         <div className="text-center pt-12 sm:pt-16 md:pt-14 mb-12 sm:mb-16 md:mb-20 lg:mb-24">
           <motion.h2
             variants={fadeUp}
@@ -124,16 +123,13 @@ const Web3IntroSection = () => {
           </motion.h2>
         </div>
 
-        {/* Image & Text Cards - Improved mobile layout */}
+        {/* Image + Text Card */}
         <motion.div
           variants={container}
           className="relative flex flex-col lg:flex-row items-center justify-center gap-6 sm:gap-8 lg:gap-10 mb-10 sm:mb-14 md:mb-16 lg:mb-20"
         >
-          {/* Left: Illustration */}
-          <motion.div
-            variants={slideLeft}
-            className="w-full lg:w-1/2 px-2 sm:px-0"
-          >
+          {/* Left: Image */}
+          <motion.div variants={slideLeft} className="w-full lg:w-1/2 px-2 sm:px-0">
             <div className="relative group">
               <Image
                 src="/image/home/section-1.png"
@@ -146,13 +142,15 @@ const Web3IntroSection = () => {
             </div>
           </motion.div>
 
-          {/* Right: Text Card - Better mobile padding */}
+          {/* Right: Text Card */}
           <motion.div
             variants={slideUpCard}
             className="w-full lg:w-1/2 bg-[#0C1033]/95 backdrop-blur-sm rounded-xl sm:rounded-2xl md:rounded-3xl border border-[#05C3FF] p-5 sm:p-6 md:p-7 lg:p-8 shadow-[0_0_35px_rgba(5,195,255,0.15)] sm:shadow-[0_0_45px_rgba(5,195,255,0.15)] lg:-ml-24 relative z-10 group hover:shadow-[0_0_60px_rgba(5,195,255,0.25)] hover:border-[#05C3FF]/60 mx-2 sm:mx-0"
           >
-            <p className="text-gray-200 font-roboto my-6 sm:my-10 md:my-12 lg:my-14 text-xs sm:text-sm md:text-base leading-relaxed"
-              style={{ lineHeight: "1.92" }}>
+            <p
+              className="text-gray-200 font-roboto my-6 sm:my-10 md:my-12 lg:my-14 text-xs sm:text-sm md:text-base leading-relaxed"
+              style={{ lineHeight: "1.92" }}
+            >
               &ldquo;Web3&rdquo; is a term used to describe the decentralized, transparent,
               and community-driven internet that is envisioned for the future.
               Web3 domains are an emerging technology that provides a
@@ -164,7 +162,7 @@ const Web3IntroSection = () => {
           </motion.div>
         </motion.div>
 
-        {/* Bottom Center Image - Better mobile sizing */}
+        {/* Bottom Center Image */}
         <motion.div
           variants={fadeUp}
           className="flex justify-center mb-10 sm:mb-12 md:mb-14 lg:mb-16 px-2 sm:px-0"
@@ -178,32 +176,31 @@ const Web3IntroSection = () => {
               className="rounded-xl sm:rounded-2xl md:rounded-[20px] object-cover w-full h-auto transition-transform duration-500 group-hover:scale-105"
             />
             <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-[20px] bg-gradient-to-t from-purple-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-        </div>
+          </div>
         </motion.div>
 
-        {/* Latest Dapps Header - Better mobile alignment */}
-        <div className="py-3 sm:py-4 mx-auto">
+        {/* Dapps header */}
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-6 lg:px-8 xl:px-12">
           <div className="flex items-center justify-between mb-3 px-2 sm:px-4 md:px-0">
-            <h2 className="text-[#D9D9D9] ml-12 text-sm sm:text-base md:text-lg font-bold tracking-tight">
+            <h2 className="text-[#D9D9D9] text-sm sm:text-base md:text-lg font-bold tracking-tight">
               Latest Web3 App / Dapps
             </h2>
             <a
               href="#"
-              className="text-[#1A88EC] mr-12 hover:text-sky-300 text-xs sm:text-sm font-medium transition-colors duration-300 hover:underline"
+              className="text-[#1A88EC] hover:text-sky-300 text-xs sm:text-sm font-medium transition-colors duration-300 hover:underline"
             >
               See all
             </a>
           </div>
-          <div className="h-[2px] sm:h-[2.5px] md:h-[3px] w-[1090px]  bg-[#113967] opacity-70 mx-auto rounded-full" />
+          <div className="h-[2px] sm:h-[2.5px] md:h-[3px] w-full bg-[#113967] opacity-70 mx-auto rounded-full" />
         </div>
 
-        {/* Dapps Cards - Optimized horizontal scroll for mobile/tablet */}
+        {/* Dapps Cards */}
         <div
           className="relative pb-8 sm:pb-10 md:pb-12 pt-4 mb-16 sm:pt-5"
           style={{
-            // Custom scrollbar styling
-            scrollbarWidth: 'thin',
-            scrollbarColor: 'rgba(5, 195, 255, 0.3) transparent'
+            scrollbarWidth: "thin",
+            scrollbarColor: "rgba(5, 195, 255, 0.3) transparent",
           }}
         >
           <div className="flex gap-3 sm:gap-4 md:gap-5 lg:gap-6 overflow-x-auto px-2 sm:px-4 md:px-0 scrollbar-hide lg:justify-center snap-x snap-mandatory touch-pan-x">
@@ -217,18 +214,8 @@ const Web3IntroSection = () => {
               />
             ))}
           </div>
-
-          {/* Scroll indicator for mobile - shows user can swipe */}
-          <div className="flex justify-center mt-4 gap-1.5 lg:hidden">
-            {dapps.map((_, idx) => (
-              <div
-                key={idx}
-                className="w-1.5 h-1.5 rounded-full bg-[#05C3FF]/30"
-              />
-            ))}
-          </div>
         </div>
-      </div>
+      </motion.div>
 
       <style jsx>{`
         .scrollbar-hide {
@@ -238,36 +225,8 @@ const Web3IntroSection = () => {
         .scrollbar-hide::-webkit-scrollbar {
           display: none;
         }
-        
-        /* Text fade effect - chữ mờ dần thay vì nền đen */
-        .description-fade {
-          -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
-          mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
-        }
-        
-        /* Optional: Show scrollbar on hover for desktop */
-        @media (min-width: 1024px) {
-          .scrollbar-hide {
-            scrollbar-width: thin;
-            scrollbar-color: rgba(5, 195, 255, 0.3) transparent;
-          }
-          .scrollbar-hide::-webkit-scrollbar {
-            display: block;
-            height: 6px;
-          }
-          .scrollbar-hide::-webkit-scrollbar-track {
-            background: transparent;
-          }
-          .scrollbar-hide::-webkit-scrollbar-thumb {
-            background-color: rgba(5, 195, 255, 0.3);
-            border-radius: 3px;
-          }
-          .scrollbar-hide::-webkit-scrollbar-thumb:hover {
-            background-color: rgba(5, 195, 255, 0.5);
-          }
-        }
       `}</style>
-    </motion.section>
+    </section>
   );
 };
 

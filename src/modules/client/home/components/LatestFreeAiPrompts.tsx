@@ -166,16 +166,19 @@ const LatestFreeAiPrompts = () => {
                 </div>
                 {/* Latest Dapps Header - Better mobile alignment */}
                 <div className="py-3 sm:py-4 mx-auto w-full max-w-7xl">
-                    <div className="flex items-center ml-12 justify-between mb-3 px-2 sm:px-4 md:px-0">
-                        <h2 className="text-[#D9D9D9]  text-sm sm:text-base md:text-lg font-bold tracking-tight">
-                            Latest Ai Tools
-                        </h2>
-                        <a
-                            href="#"
-                            className="text-[#1A88EC] mr-12 hover:text-sky-300 text-xs sm:text-sm font-medium transition-colors duration-300 hover:underline"
-                        >
-                            See all
-                        </a>
+                    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-6 lg:px-8 xl:px-12">
+                        <div className="flex items-center justify-between mb-3 px-2 sm:px-4 md:px-0">
+                            <h2 className="text-[#D9D9D9] text-sm sm:text-base md:text-lg font-bold tracking-tight">
+                                Latest AI Tools
+                            </h2>
+                            <a
+                                href="#"
+                                className="text-[#1A88EC] hover:text-sky-300 text-xs sm:text-sm font-medium transition-colors duration-300 hover:underline"
+                            >
+                                See all
+                            </a>
+                        </div>
+                        <div className="h-[2px] sm:h-[2.5px] md:h-[3px] w-full bg-[#113967] opacity-70 mx-auto rounded-full" />
                     </div>
                     <div className="h-[2px] sm:h-[2.5px] md:h-[3px] w-[1090px] bg-[#113967] opacity-70 mx-auto rounded-full" />
                 </div>
