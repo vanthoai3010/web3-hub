@@ -44,9 +44,15 @@ const Web3AppListSection = () => {
   ];
 
   return (
-    <>
-      {/* ✅ Fixed Background Image toàn màn hình */}
-      <div className="fixed inset-0 -z-20">
+    <motion.section
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.2 }}
+      variants={container}
+      className="relative w-screen max-w-none min-h-screen flex flex-col"
+    >
+      {/* Background Image - giữ full khi cuộn */}
+      <div className="absolute inset-0 -z-10 bg-fixed">
         <Image
           src="/image/home/Web3IntroSection-2.jpg"
           alt="Web3 Background"
@@ -54,122 +60,123 @@ const Web3AppListSection = () => {
           priority
           sizes="100vw"
           quality={100}
-          className="object-cover object-center"
+          className="w-full h-full object-cover"
+          style={{
+            pointerEvents: "none",
+            objectPosition: "center top",
+          }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40" />
+        {/* Gradient overlay for readability on mobile */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40 md:hidden" />
       </div>
 
-      {/* ✅ Phần nội dung nằm trên nền */}
-      <motion.section
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={container}
-        className="relative w-screen max-w-none flex flex-col z-10"
-      >
-        {/* Main Content */}
-        <div className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-6 lg:px-8 xl:px-12">
-          {/* Header */}
-          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-6 lg:px-8 xl:px-12">
-            <div className="flex items-center justify-between mb-3 px-2 sm:px-4 md:px-0">
-              <h2 className="text-[#D9D9D9] text-sm sm:text-base md:text-lg font-bold tracking-tight">
-                Latest Web3 News
-              </h2>
-              <a
-                href="#"
-                className="text-[#1A88EC] hover:text-sky-300 text-xs sm:text-sm font-medium transition-colors duration-300 hover:underline"
-              >
-                See all
-              </a>
-            </div>
-            <div className="h-[2px] sm:h-[2.5px] md:h-[3px] w-full bg-[#113967] opacity-70 mx-auto rounded-full" />
+      {/* Main Content */}
+      <div className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-6 lg:px-8 xl:px-12">
+        {/* Header */}
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-6 lg:px-8 xl:px-12">
+          <div className="flex items-center justify-between mb-3 px-2 sm:px-4 md:px-0">
+            <h2 className="text-[#D9D9D9] text-sm sm:text-base md:text-lg font-bold tracking-tight">
+              Latest Web3 News
+            </h2>
+            <a
+              href="#"
+              className="text-[#1A88EC] hover:text-sky-300 text-xs sm:text-sm font-medium transition-colors duration-300 hover:underline"
+            >
+              See all
+            </a>
           </div>
+          <div className="h-[2px] sm:h-[2.5px] md:h-[3px] w-full bg-[#113967] opacity-70 mx-auto rounded-full" />
+        </div>
 
-          {/* Dapp Cards */}
-          <div
-            className="relative mb-20 pb-8 sm:pb-10 md:pb-12 pt-4 sm:pt-5"
-            style={{
-              scrollbarWidth: "thin",
-              scrollbarColor: "rgba(5, 195, 255, 0.3) transparent",
-            }}
-          >
-            <div className="flex gap-3 sm:gap-4 md:gap-5 lg:gap-6 overflow-x-auto px-2 sm:px-4 md:px-0 scrollbar-hide lg:justify-center snap-x snap-mandatory touch-pan-x">
-              {dapps.map((card, idx) => (
-                <FeatureCard
-                  key={idx}
-                  title={card.title}
-                  description={card.description}
-                  delay={idx * 0.08}
-                />
-              ))}
-            </div>
-
-            {/* Scroll indicator for mobile */}
-            <div className="flex justify-center mt-4 gap-1.5 lg:hidden">
-              {dapps.map((_, idx) => (
-                <div
-                  key={idx}
-                  className="w-1.5 h-1.5 rounded-full bg-[#05C3FF]/30"
-                />
-              ))}
-            </div>
-          </div>
-
-          {/* Bottom Center Image */}
-          <div className="w-full flex justify-center">
-            <div className="relative group w-full max-w-[340px] sm:max-w-md md:max-w-lg lg:max-w-2xl">
-              <Image
-                src="/image/home/section-3.png"
-                alt="Web3 Bottom Illustration"
-                width={640}
-                height={466}
-                className="rounded-xl sm:rounded-2xl md:rounded-[20px] object-cover w-full h-auto transition-transform duration-500 group-hover:scale-105 mix-blend-plus-lighter opacity-95"
-                style={{
-                  mixBlendMode: "plus-lighter",
-                  opacity: 0.95,
-                }}
+        {/* Dapp Cards */}
+        <div
+          className="relative mb-20 pb-8 sm:pb-10 md:pb-12 pt-4 sm:pt-5"
+          style={{
+            scrollbarWidth: "thin",
+            scrollbarColor: "rgba(5, 195, 255, 0.3) transparent",
+          }}
+        >
+          <div className="flex gap-3 sm:gap-4 md:gap-5 lg:gap-6 overflow-x-auto px-2 sm:px-4 md:px-0 scrollbar-hide lg:justify-center snap-x snap-mandatory touch-pan-x">
+            {dapps.map((card, idx) => (
+              <FeatureCard
+                key={idx}
+                title={card.title}
+                description={card.description}
+                delay={idx * 0.08}
               />
-              <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-[20px] bg-gradient-to-t from-purple-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            </div>
+            ))}
+          </div>
+
+          {/* Scroll indicator for mobile */}
+          <div className="flex justify-center mt-4 gap-1.5 lg:hidden">
+            {dapps.map((_, idx) => (
+              <div
+                key={idx}
+                className="w-1.5 h-1.5 rounded-full bg-[#05C3FF]/30"
+              />
+            ))}
           </div>
         </div>
 
-        {/* Latest Web3 Game Section */}
-        <LatestWeb3Game />
+        {/* Bottom Center Image */}
+        <div className="w-full flex justify-center">
+          <div className="relative group w-full max-w-[340px] sm:max-w-md md:max-w-lg lg:max-w-2xl">
+            <Image
+              src="/image/home/section-3.png"
+              alt="Web3 Bottom Illustration"
+              width={640}
+              height={466}
+              className="rounded-xl sm:rounded-2xl md:rounded-[20px] object-cover w-full h-auto transition-transform duration-500 group-hover:scale-105 mix-blend-plus-lighter opacity-95"
+              style={{
+                mixBlendMode: "plus-lighter",
+                opacity: 0.95,
+              }}
+            />
+            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-[20px] bg-gradient-to-t from-purple-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          </div>
+        </div>
+      </div>
 
-        {/* Custom scrollbar */}
-        <style jsx>{`
+      {/* Latest Web3 Game Section */}
+      <LatestWeb3Game />
+
+      {/* Custom scrollbar + fade text */}
+      <style jsx>{`
+        .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+        }
+
+        .description-fade {
+          -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+          mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+        }
+
+        @media (min-width: 1024px) {
           .scrollbar-hide {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(5, 195, 255, 0.3) transparent;
           }
           .scrollbar-hide::-webkit-scrollbar {
-            display: none;
+            display: block;
+            height: 6px;
           }
-
-          @media (min-width: 1024px) {
-            .scrollbar-hide {
-              scrollbar-width: thin;
-              scrollbar-color: rgba(5, 195, 255, 0.3) transparent;
-            }
-            .scrollbar-hide::-webkit-scrollbar {
-              display: block;
-              height: 6px;
-            }
-            .scrollbar-hide::-webkit-scrollbar-track {
-              background: transparent;
-            }
-            .scrollbar-hide::-webkit-scrollbar-thumb {
-              background-color: rgba(5, 195, 255, 0.3);
-              border-radius: 3px;
-            }
-            .scrollbar-hide::-webkit-scrollbar-thumb:hover {
-              background-color: rgba(5, 195, 255, 0.5);
-            }
+          .scrollbar-hide::-webkit-scrollbar-track {
+            background: transparent;
           }
-        `}</style>
-      </motion.section>
-    </>
+          .scrollbar-hide::-webkit-scrollbar-thumb {
+            background-color: rgba(5, 195, 255, 0.3);
+            border-radius: 3px;
+          }
+          .scrollbar-hide::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(5, 195, 255, 0.5);
+          }
+        }
+      `}</style>
+    </motion.section>
   );
 };
 
