@@ -92,7 +92,7 @@ const LatestFreeAiPrompts = () => {
             {/* Background Image - Optimized for all screen sizes */}
             <div className="absolute inset-0 -z-10">
                 <Image
-                    src="/image/home/web3introsection-2.jpg"
+                    src="/image/home/Web3IntroSection-2.jpg"
                     alt="Web3 Background"
                     fill
                     priority

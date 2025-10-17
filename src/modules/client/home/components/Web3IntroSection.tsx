@@ -81,7 +81,7 @@ const Web3IntroSection = () => {
       {/* Background Image - Optimized for all screen sizes */}
       <div className="absolute inset-0 -z-10">
         <Image
-          src="/image/home/web3introsection.png"
+          src="/image/home/Web3IntroSection.png"
           alt="Web3 Background"
           fill
           priority
