@@ -73,9 +73,9 @@ const Web3AppListSection = () => {
       {/* Main Content */}
       <div className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-6 lg:px-8 xl:px-12">
         {/* Header */}
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-6 lg:px-8 xl:px-12">
+        <div className="w-full mx-auto px-4 sm:px-6 md:px-6 lg:px-8 xl:px-12">
           <div className="flex items-center justify-between mb-3 px-2 sm:px-4 md:px-0">
-            <h2 className="text-[#D9D9D9] text-sm sm:text-base md:text-lg font-bold tracking-tight">
+            <h2 className="text-[#D9D9D9]  text-sm sm:text-base md:text-lg font-bold tracking-tight">
               Latest Web3 News
             </h2>
             <a
@@ -85,7 +85,7 @@ const Web3AppListSection = () => {
               See all
             </a>
           </div>
-          <div className="h-[2px] sm:h-[2.5px] md:h-[3px] w-full bg-[#113967] opacity-70 mx-auto rounded-full" />
+          <div className="h-[2px] sm:h-[2.5px] md:h-[3px]  bg-[#113967] opacity-70 mx-auto rounded-full" />
         </div>
 
         {/* Dapp Cards */}
