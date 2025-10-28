@@ -6,6 +6,7 @@ import NavLinks from "./NavLinks";
 import Button from "./Button";
 import Link from "next/link";
 import { useState } from "react";
+import { ConnectWallet } from "@/common/components/ConnectWallet";
 
 const NavbarMobile = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -108,8 +109,10 @@ const NavbarMobile = () => {
             </div>
 
             {/* List Button */}
-            <div className="pt-4 border-t border-gray-200">
+            <div className="pt-4 border-t border-gray-200 space-y-3">
               <Button />
+              <br />
+              <ConnectWallet />
             </div>
           </div>
 

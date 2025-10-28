@@ -9,7 +9,7 @@ const navLinks = [
   { label: "FAQs", href: "/faqs" },
   { label: "Useful", href: "/useful" },
   { label: "Blog", href: "/blog" },
-  { label: "Login", href: "/login" },
+  { label: "Login", href: "/sign-in" },
   { label: "Contact", href: "/contact" },
 ];
 

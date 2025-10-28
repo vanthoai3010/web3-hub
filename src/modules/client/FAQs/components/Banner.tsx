@@ -49,10 +49,10 @@ const FaqBanner = () => {
 
     // If validation passes, perform search
     setIsSearching(true);
-    
+
     // TODO: Implement actual search logic here
     console.log("Searching for:", searchQuery);
-    
+
     // Simulate search delay
     setTimeout(() => {
       setIsSearching(false);
@@ -87,7 +87,7 @@ const FaqBanner = () => {
         sizes="100vw"
         className="object-cover object-center"
       />
-        
+
       {/* Content */}
       <motion.div
         initial="hidden"
@@ -111,17 +111,16 @@ const FaqBanner = () => {
 
             {/* Search form */}
             <form onSubmit={handleSearch} className="mt-6 sm:mt-8 md:mt-9 lg:mt-10 xl:mt-12 w-full max-w-full sm:max-w-[400px] md:max-w-[420px] lg:max-w-[450px] xl:max-w-[480px]">
-              <div className={`flex items-center h-[44px] sm:h-[48px] md:h-[52px] lg:h-[56px] w-full bg-white rounded-full shadow-lg overflow-hidden transition-all ${
-                error ? 'ring-2 ring-red-500' : ''
-              }`}>
+              <div className={`flex items-center h-[44px] sm:h-[48px] md:h-[52px] lg:h-[56px] w-full bg-white rounded-full shadow-lg overflow-hidden transition-all ${error ? 'ring-2 ring-red-500' : ''
+                }`}>
                 <button
                   type="submit"
                   disabled={isSearching}
                   className="bg-[#1D458D] h-[44px] sm:h-[48px] md:h-[52px] lg:h-[56px] rounded-l-full pl-3 sm:pl-4 md:pl-5 lg:pl-6 pr-2 sm:pr-3 md:pr-4 py-2 sm:py-2.5 md:py-3 flex items-center gap-1 sm:gap-2 hover:bg-[#153a75] transition disabled:opacity-50 disabled:cursor-not-allowed min-w-fit touch-manipulation"
                 >
-                  <IconifyIcon 
-                    icon={isSearching ? "mdi:loading" : "mdi:magnify"} 
-                    className={`text-white text-lg sm:text-xl md:text-2xl lg:text-2xl ${isSearching ? 'animate-spin' : ''}`} 
+                  <IconifyIcon
+                    icon={isSearching ? "mdi:loading" : "mdi:magnify"}
+                    className={`text-white text-lg sm:text-xl md:text-2xl lg:text-2xl ${isSearching ? 'animate-spin' : ''}`}
                   />
                   <span className="text-white font-medium text-xs sm:text-sm md:text-base whitespace-nowrap hidden xs:block">
                     Search
@@ -149,7 +148,7 @@ const FaqBanner = () => {
                   <IconifyIcon icon="mdi:microphone" className="text-lg sm:text-xl md:text-2xl lg:text-2xl" />
                 </button>
               </div>
-              
+
               {/* Error message */}
               {error && (
                 <motion.p
@@ -171,7 +170,7 @@ const FaqBanner = () => {
               )}
             </form>
           </motion.div>
-          
+
           {/* Right: Illustration */}
           <motion.div
             variants={fadeUp}

@@ -1,10 +1,10 @@
 import ClientLayout from "@/modules/client/common/layouts/ClientLayout"; // Đường dẫn đúng theo module
-import LoginPage from "@/modules/auth/pages/LoginPage"; // Đường dẫn đúng theo module
+import ListClientPage from "@/modules/client/list/list"; // Đường dẫn đúng theo module
 
-export default function LoginClient() {
+export default function HomeClient() {
   return (
     <ClientLayout>
-      <LoginPage />
+      <ListClientPage />
     </ClientLayout>
   );
 }

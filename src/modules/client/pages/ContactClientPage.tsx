@@ -1,5 +1,5 @@
 import Contact from "../contact/contact";
 
-export default function HomeClientPage() {
+export default function ContactClientPage() {
     return <Contact />;
 }

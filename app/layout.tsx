@@ -1,4 +1,5 @@
 import "../src/styles/globals.css";
+import { Web3Provider } from "@/context/Web3Provider";
 // Import tất cả css vào đây
 
 export default function RootLayout({
@@ -8,7 +9,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="vi">
-      <body>{children}</body>
+      <body>
+        <Web3Provider>
+          {children}
+        </Web3Provider>
+      </body>
     </html>
   );
 }

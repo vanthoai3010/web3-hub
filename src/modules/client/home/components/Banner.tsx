@@ -72,28 +72,26 @@ const Banner = () => {
         className="relative z-10 flex flex-col lg:flex-row items-center justify-between px-6 md:px-12 lg:px-24 py-10"
       >
         {/* Left Content */}
-        <motion.div variants={fadeIn} className="w-full lg:w-3/5 flex flex-col items-center lg:items-start justify-center">
+        <motion.div variants={fadeIn} className="w-full lg:w-[55%] flex flex-col items-center lg:items-start justify-center">
           <motion.h1
             variants={fadeInUp}
             className="mb-3 text-transparent bg-clip-text text-center lg:text-left font-work-sans font-bold"
             style={{
               backgroundImage: "url(/image/home/text-home.jpg)",
               backgroundSize: "cover",
+              backgroundPosition: "center left",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
-              fontSize: "clamp(28px, 5vw, 56px)",
-              lineHeight: "100%",
+              fontSize: "clamp(25px, 5vw, 56px)",
+              lineHeight: "120%",
             }}
           >
-            Explore leading Web3 site
-            <br />
-            or list your own Web3
-            <br />
-            Domain
+            Explore leading Web3 site <br />
+            or list your own Web3 Domain
           </motion.h1>
           <motion.p
             variants={fadeInUp}
-            className="max-w-lg text-center lg:text-left text-[#D9D9D9]"
+            className="max-w-lg text-center lg:text-left text-[#D9D9D9] mb-6"
             style={{
               fontFamily: "Roboto, sans-serif",
               fontWeight: 400,
@@ -101,13 +99,25 @@ const Banner = () => {
               lineHeight: "150%",
             }}
           >
-            Web3 is a movement that advocates for the internet’s power to be in
+            Web3 is a movement that advocates for the internet&apos;s power to be in
             the hands of the public, rather than corporations.
           </motion.p>
+          {/* Buttons */}
+          <motion.div 
+            variants={fadeInUp}
+            className="flex flex-col sm:flex-row gap-4 items-center lg:items-start"
+          >
+            <button className="px-6 py-3 bg-gradient-to-r from-[#DE631F] to-[#B72096B0] text-[#E9E9E9] font-bold rounded-2xl hover:opacity-90 transition-opacity duration-300 shadow-lg">
+              List A Web3 Website
+            </button>
+            <button className="px-6 py-3 bg-gradient-to-r from-[rgba(30,119,184,0.67)] to-[rgba(160,41,190,0.67)] border border-[#FFFFFF] text-white font-bold rounded-xl hover:bg-[#7a44ef] hover:bg-opacity-20 shadow-[0px_0px_14px_-1px_#0057FF] transition-all duration-300">
+              Find A Web3 Website
+            </button>
+          </motion.div>
         </motion.div>
 
         {/* Right Content */}
-        <motion.div variants={fadeIn} className="w-full lg:w-2/5 flex items-center justify-center">
+        <motion.div variants={fadeIn} className="w-full lg:w-[45%] flex items-center justify-center">
           <motion.div
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
@@ -120,9 +130,9 @@ const Banner = () => {
               <Image
                 src="/image/home/robot.png"
                 alt="Web3 Robot"
-                width={750}
-                height={650}
-                className="object-contain w-full max-w-[600px]"
+                width={1200}
+                height={900}
+                className="object-contain w-full max-w-[900px]"
                 priority
               />
             </motion.div>

@@ -3,6 +3,7 @@ import Search from "./Search";
 import NavLinks from "./NavLinks";
 import Button from "./Button";
 import Link from "next/link";
+import { ConnectWallet } from "@/common/components/ConnectWallet";
 
 const NavbarDesktop = () => {
   return (
@@ -31,13 +32,18 @@ const NavbarDesktop = () => {
             <Search />
           </div>
 
-          {/* Right: Links + List Button */}
+          {/* Right: Links + List Button + Connect Wallet */}
           <div className="flex items-center justify-end gap-2 lg:gap-3 xl:gap-4 flex-1">
             <div className="hidden xl:flex flex-1">
               <NavLinks />
             </div>
-            <div className="flex-shrink-0 ml-10 ">
-              <Button />
+            <div className="flex items-center gap-2 lg:gap-3">
+              <div className="flex-shrink-0">
+                <Button />
+              </div>
+              <div className="flex-shrink-0">
+                <ConnectWallet />
+              </div>
             </div>
           </div>
         </div>

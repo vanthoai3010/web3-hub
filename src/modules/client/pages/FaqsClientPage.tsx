@@ -1,5 +1,5 @@
 import FAQs from "../FAQs/faqs";
 
-export default function HomeClientPage() {
+export default function FaqsClientPage() { 
   return <FAQs />;
 }

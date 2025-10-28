@@ -1,5 +1,5 @@
 import About from "../about/about";
 
-export default function HomeClientPage() {
+export default function AboutClientPage() {
   return <About />;
 }

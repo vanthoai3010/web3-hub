@@ -320,74 +320,74 @@ const FAQsIntroSection = () => {
             {/* FAQ Sections Container */}
             <div className="w-full max-w-[1065px] font-poppins mx-auto px-4 sm:px-6 md:px-8 pb-12 sm:pb-16 md:pb-20 space-y-12 sm:space-y-14 md:space-y-16">
                 {faqSections.map((section) => (
-            <motion.div
+                    <motion.div
                         key={section.id}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ 
-                    once: false, 
-                    amount: 0.15,
-                    margin: "-40px 0px -40px 0px"
-                }}
-                variants={container}
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{
+                            once: false,
+                            amount: 0.15,
+                            margin: "-40px 0px -40px 0px"
+                        }}
+                        variants={container}
                         className="space-y-6 sm:space-y-7 md:space-y-8"
-            >
+                    >
                         {/* Section Header Card */}
-                <motion.div
-                    variants={scaleIn}
+                        <motion.div
+                            variants={scaleIn}
                             className="bg-[#23305C] mb-8 rounded-xl w-full sm:w-[340px] h-auto sm:h-[86px] px-4 sm:px-6 md:px-8 py-4 sm:py-6"
-                >
-                    <div className="flex items-center justify-center gap-3">
+                        >
+                            <div className="flex items-center justify-center gap-3">
                                 <h3 className="text-white text-xl sm:text-2xl md:text-[30px] font-medium">{section.title}</h3>
-                    </div>
-                </motion.div>
+                            </div>
+                        </motion.div>
 
                         {/* Dynamic FAQ Items */}
                         {section.items.map((faq) => {
                             const isExpanded = expandedItem === faq.id;
-                            
+
                             return (
-                <motion.div
+                                <motion.div
                                     key={faq.id}
-                    variants={slideUpCard}
+                                    variants={slideUpCard}
                                     className="bg-[#23305C] rounded-xl overflow-hidden transition-all duration-300 cursor-pointer hover:bg-[#2a3a66] hover:scale-[1.005] hover:shadow-xl hover:shadow-purple-500/15"
-                    style={{
-                        border: '1px solid rgba(255, 255, 255, 0.1)'
-                    }}
+                                    style={{
+                                        border: '1px solid rgba(255, 255, 255, 0.1)'
+                                    }}
                                     onClick={() => toggleFAQ(faq.id)}
-                                    whileHover={{ 
+                                    whileHover={{
                                         y: -1,
                                         transition: { duration: 0.2, ease: "easeOut" }
                                     }}
-                                    whileTap={{ 
+                                    whileTap={{
                                         scale: 0.995,
                                         transition: { duration: 0.1 }
                                     }}
-                >
-                    <div className="flex items-start justify-between px-4 sm:px-6 md:px-8 py-5 sm:py-6 md:py-7">
-                        <div className="flex items-start gap-3 sm:gap-4 flex-1">
-                                            <div 
+                                >
+                                    <div className="flex items-start justify-between px-4 sm:px-6 md:px-8 py-5 sm:py-6 md:py-7">
+                                        <div className="flex items-start gap-3 sm:gap-4 flex-1">
+                                            <div
                                                 className="w-4 h-4 sm:w-5 sm:h-5 rounded-full mt-1 sm:mt-1.5 flex-shrink-0"
                                                 style={{ backgroundColor: faq.color }}
                                             ></div>
                                             <span className="text-white font-poppins font-medium text-sm sm:text-base md:text-lg lg:text-[19px] pr-2 sm:pr-4">
                                                 {faq.question}
                                             </span>
-                        </div>
-                                        <motion.svg 
-                                            className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-white flex-shrink-0 mt-0.5" 
-                                            fill="none" 
-                                            stroke="currentColor" 
+                                        </div>
+                                        <motion.svg
+                                            className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-white flex-shrink-0 mt-0.5"
+                                            fill="none"
+                                            stroke="currentColor"
                                             viewBox="0 0 24 24"
                                             animate={{ rotate: isExpanded ? 180 : 0 }}
                                             transition={{ duration: 0.3, ease: "easeInOut" }}
                                         >
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                                         </motion.svg>
-                    </div>
+                                    </div>
 
                                     {/* Expandable Answer Section */}
-                <motion.div
+                                    <motion.div
                                         initial={false}
                                         animate={{
                                             height: isExpanded ? "auto" : 0,
@@ -405,7 +405,7 @@ const FAQsIntroSection = () => {
                                             <p className="text-[#FFFFFFBD] text-sm sm:text-base md:text-[15px] leading-7 sm:leading-8 md:leading-[32px] font-medium mb-6 sm:mb-8">
                                                 {faq.answer}
                                             </p>
-                                            
+
                                             {/* Pricing Table */}
                                             {faq.hasTable && (
                                                 <div className="mt-6 sm:mt-8">
@@ -480,15 +480,15 @@ const FAQsIntroSection = () => {
                                                             </tbody>
                                                         </table>
                                                     </div>
-                                                    
+
                                                     <p className="text-[#FFFFFFBD] text-xs sm:text-sm md:text-[14px] leading-6 sm:leading-7 md:leading-[26px] font-medium mt-6 sm:mt-8">
                                                         If you wish to feature your listing and show up as one of the top 3 in one category, the additional cost will be USD$9.99 per week.
                                                     </p>
                                                 </div>
                                             )}
-                    </div>
-                </motion.div>
-            </motion.div>
+                                        </div>
+                                    </motion.div>
+                                </motion.div>
                             );
                         })}
                     </motion.div>

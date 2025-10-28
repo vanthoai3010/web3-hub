@@ -1,5 +1,5 @@
 import Blog from "../blog/blog";
 
-export default function HomeClientPage() {
+export default function BlogClientPage() {
     return <Blog />;
 }
