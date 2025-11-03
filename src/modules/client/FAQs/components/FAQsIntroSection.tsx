@@ -135,11 +135,8 @@ const FAQsIntroSection = () => {
         setExpandedItem(expandedItem === id ? null : id);
     };
 
-    // Softer easing curves for gentle, subtle animations
-    const easeOutExpo = [0.25, 0.46, 0.45, 0.94] as const;
-    const easeOutCirc = [0.25, 0.46, 0.45, 0.94] as const;
-    const easeOutBack = [0.25, 0.46, 0.45, 0.94] as const;
-    const easeOutElastic = [0.25, 0.46, 0.45, 0.94] as const;
+    // Smooth easing curve - đơn giản hóa
+    const easeOutCubic = [0.25, 0.46, 0.45, 0.94] as const;
 
     const container: Variants = {
         hidden: { opacity: 0 },
@@ -147,10 +144,9 @@ const FAQsIntroSection = () => {
             opacity: 1,
             transition: {
                 when: "beforeChildren",
-                staggerChildren: 0.1,
-                delayChildren: 0.05,
-                duration: 0.4,
-                ease: easeOutExpo
+                staggerChildren: 0.06,
+                duration: 0.3,
+                ease: easeOutCubic
             },
         },
     };
@@ -158,15 +154,14 @@ const FAQsIntroSection = () => {
     const fadeUp: Variants = {
         hidden: {
             opacity: 0,
-            y: 16
+            y: 15
         },
         show: {
             opacity: 1,
             y: 0,
             transition: {
-                duration: 0.5,
-                ease: easeOutCirc,
-                delay: 0.05
+                duration: 0.4,
+                ease: easeOutCubic
             }
         },
     };
@@ -175,31 +170,27 @@ const FAQsIntroSection = () => {
     const slideUpCard: Variants = {
         hidden: {
             opacity: 0,
-            y: 20
+            y: 15
         },
         show: {
             opacity: 1,
             y: 0,
             transition: {
-                duration: 0.6,
-                ease: easeOutElastic,
-                delay: 0.12
+                duration: 0.4,
+                ease: easeOutCubic
             },
         },
     };
 
     const scaleIn: Variants = {
         hidden: {
-            opacity: 0,
-            scale: 0.96
+            opacity: 0
         },
         show: {
             opacity: 1,
-            scale: 1,
             transition: {
-                duration: 0.5,
-                ease: easeOutBack,
-                delay: 0.1
+                duration: 0.4,
+                ease: easeOutCubic
             },
         },
     };
@@ -207,15 +198,14 @@ const FAQsIntroSection = () => {
     const slideInFromRight: Variants = {
         hidden: {
             opacity: 0,
-            x: 20
+            x: 15
         },
         show: {
             opacity: 1,
             x: 0,
             transition: {
-                duration: 0.6,
-                ease: easeOutCirc,
-                delay: 0.1
+                duration: 0.4,
+                ease: easeOutCubic
             },
         },
     };
@@ -246,9 +236,8 @@ const FAQsIntroSection = () => {
                 initial="hidden"
                 whileInView="show"
                 viewport={{
-                    once: false,
-                    amount: 0.2,
-                    margin: "-50px 0px -50px 0px"
+                    once: true,
+                    amount: 0.15
                 }}
                 variants={container}
                 className="w-full motion-element flex items-center justify-center px-4 sm:px-6 md:px-8 lg:px-12 xl:px-24 pt-16 sm:pt-20 md:pt-24 lg:pt-32"
@@ -303,19 +292,18 @@ const FAQsIntroSection = () => {
                     </motion.p>
                 </motion.div>
             </motion.div>
-            <motion.h2
+            <motion.h1
                 initial="hidden"
                 whileInView="show"
                 viewport={{
-                    once: false,
-                    amount: 0.3,
-                    margin: "-30px 0px -30px 0px"
+                    once: true,
+                    amount: 0.2
                 }}
                 variants={slideInFromRight}
                 className="text-center text-[#D9D9D9] font-poppins text-lg sm:text-xl md:text-2xl lg:text-[29px] font-medium mt-6 sm:mt-8 mb-8 sm:mb-12 px-4"
             >
                 We are always happy to help and answer <br className="hidden sm:block" /> any questions you may have.
-            </motion.h2>
+            </motion.h1>
 
             {/* FAQ Sections Container */}
             <div className="w-full max-w-[1065px] font-poppins mx-auto px-4 sm:px-6 md:px-8 pb-12 sm:pb-16 md:pb-20 space-y-12 sm:space-y-14 md:space-y-16">
@@ -325,9 +313,8 @@ const FAQsIntroSection = () => {
                         initial="hidden"
                         whileInView="show"
                         viewport={{
-                            once: false,
-                            amount: 0.15,
-                            margin: "-40px 0px -40px 0px"
+                            once: true,
+                            amount: 0.15
                         }}
                         variants={container}
                         className="space-y-6 sm:space-y-7 md:space-y-8"
@@ -350,19 +337,11 @@ const FAQsIntroSection = () => {
                                 <motion.div
                                     key={faq.id}
                                     variants={slideUpCard}
-                                    className="bg-[#23305C] rounded-xl overflow-hidden transition-all duration-300 cursor-pointer hover:bg-[#2a3a66] hover:scale-[1.005] hover:shadow-xl hover:shadow-purple-500/15"
+                                    className="bg-[#23305C] rounded-xl overflow-hidden transition-all duration-200 cursor-pointer hover:bg-[#2a3a66]"
                                     style={{
                                         border: '1px solid rgba(255, 255, 255, 0.1)'
                                     }}
                                     onClick={() => toggleFAQ(faq.id)}
-                                    whileHover={{
-                                        y: -1,
-                                        transition: { duration: 0.2, ease: "easeOut" }
-                                    }}
-                                    whileTap={{
-                                        scale: 0.995,
-                                        transition: { duration: 0.1 }
-                                    }}
                                 >
                                     <div className="flex items-start justify-between px-4 sm:px-6 md:px-8 py-5 sm:py-6 md:py-7">
                                         <div className="flex items-start gap-3 sm:gap-4 flex-1">
@@ -374,35 +353,27 @@ const FAQsIntroSection = () => {
                                                 {faq.question}
                                             </span>
                                         </div>
-                                        <motion.svg
-                                            className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-white flex-shrink-0 mt-0.5"
+                                        <svg
+                                            className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-white flex-shrink-0 mt-0.5 transition-transform duration-200"
                                             fill="none"
                                             stroke="currentColor"
                                             viewBox="0 0 24 24"
-                                            animate={{ rotate: isExpanded ? 180 : 0 }}
-                                            transition={{ duration: 0.3, ease: "easeInOut" }}
+                                            style={{ transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)' }}
                                         >
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                                        </motion.svg>
+                                        </svg>
                                     </div>
 
                                     {/* Expandable Answer Section */}
-                                    <motion.div
-                                        initial={false}
-                                        animate={{
-                                            height: isExpanded ? "auto" : 0,
-                                            opacity: isExpanded ? 1 : 0,
-                                            scale: isExpanded ? 1 : 0.95
+                                    <div
+                                        className="overflow-hidden transition-all duration-300"
+                                        style={{
+                                            height: isExpanded ? 'auto' : 0,
+                                            opacity: isExpanded ? 1 : 0
                                         }}
-                                        transition={{
-                                            duration: 0.4,
-                                            ease: "easeInOut",
-                                            opacity: { duration: 0.3 }
-                                        }}
-                                        className="overflow-hidden"
                                     >
                                         <div className="px-4 sm:px-6 md:px-8 pb-6 sm:pb-8 pl-8 sm:pl-12 md:pl-[60px] pr-4 sm:pr-6 md:pr-[60px] pt-2">
-                                            <p className="text-[#FFFFFFBD] text-sm sm:text-base md:text-[15px] leading-7 sm:leading-8 md:leading-[32px] font-medium mb-6 sm:mb-8">
+                                            <p className="text-[#FFFFFFBD] text-justify text-sm sm:text-base md:text-[15px] leading-7 sm:leading-8 md:leading-[32px] font-medium mb-6 sm:mb-8">
                                                 {faq.answer}
                                             </p>
 
@@ -487,86 +458,13 @@ const FAQsIntroSection = () => {
                                                 </div>
                                             )}
                                         </div>
-                                    </motion.div>
+                                    </div>
                                 </motion.div>
                             );
                         })}
                     </motion.div>
                 ))}
             </div>
-            <style jsx>{`
-            .scrollbar-hide {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-            }
-            .scrollbar-hide::-webkit-scrollbar {
-            display: none;
-            }
-            
-            /* Modern performance optimizations for animations */
-            .motion-element {
-            will-change: transform, opacity, filter;
-            transform: translateZ(0);
-            backface-visibility: hidden;
-            perspective: 1000px;
-            }
-            
-            /* Enhanced smooth scrolling */
-            html {
-            scroll-behavior: smooth;
-            }
-            
-            /* Modern glass morphism effect */
-            .glass-effect {
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            }
-            
-            /* Enhanced hover effects */
-            .hover-glow:hover {
-            box-shadow: 0 0 30px rgba(200, 55, 171, 0.3);
-            }
-            
-            /* Modern gradient borders */
-            .gradient-border {
-            background: linear-gradient(45deg, #c837ab, #90266a, #c837ab);
-            background-size: 200% 200%;
-            animation: gradient-shift 3s ease infinite;
-            }
-            
-            @keyframes gradient-shift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-            }
-            
-            /* Reduce motion for users who prefer it */
-            @media (prefers-reduced-motion: reduce) {
-            .motion-element {
-                animation: none !important;
-                transition: none !important;
-            }
-            .gradient-border {
-                animation: none !important;
-            }
-            }
-            
-            /* Modern focus states */
-            .focus-ring:focus {
-            outline: 2px solid #c837ab;
-            outline-offset: 2px;
-            }
-            
-            /* Enhanced mobile touch feedback */
-            @media (hover: none) and (pointer: coarse) {
-            .hover-glow:active {
-                transform: scale(0.98);
-                transition: transform 0.1s ease;
-            }
-            }
-        `}</style>
         </section>
     );
 };

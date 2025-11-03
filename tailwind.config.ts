@@ -21,6 +21,7 @@ export default {
         'poppins': ['Poppins', 'sans-serif'], // Thêm font Poppins
         'roboto': ['Roboto', 'sans-serif'], // Thêm font Roboto
         'inter': ['Inter', 'sans-serif'], // Thêm font Inter
+        'space-grotesk': ['var(--font-space-grotesk)', 'sans-serif'], // Thêm font Space Grotesk
       },
       screens: {
         'xl-custom': '1001px',

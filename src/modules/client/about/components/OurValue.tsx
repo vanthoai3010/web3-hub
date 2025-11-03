@@ -6,12 +6,8 @@ import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 
 const OurValue: React.FC = () => {
-    // Enhanced easing curves for ultra-smooth animations
-    const easeOutCubic = [0.33, 1, 0.68, 1] as const;
-    const easeOutQuart = [0.25, 1, 0.5, 1] as const;
-    const easeOutBack = [0.34, 1.56, 0.64, 1] as const;
-    const easeOutExpo = [0.19, 1, 0.22, 1] as const;
-    const easeOutCirc = [0.08, 0.82, 0.17, 1] as const;
+    // Subtle easing curve - mượt mà và tinh tế
+    const subtleEase = [0.25, 0.46, 0.45, 0.94] as const;
 
     const values = [
         { id: 1, name: 'Decentralization', row: 1 },
@@ -27,17 +23,16 @@ const OurValue: React.FC = () => {
     const firstRowValues = values.filter(value => value.row === 1);
     const secondRowValues = values.filter(value => value.row === 2);
 
-    // Enhanced animation variants
+    // Animation variants - nhẹ nhàng và tinh tế
     const container: Variants = {
         hidden: { opacity: 0 },
         show: {
             opacity: 1,
             transition: { 
                 when: "beforeChildren", 
-                staggerChildren: 0.15,
-                delayChildren: 0.1,
-                duration: 0.4,
-                ease: easeOutExpo
+                staggerChildren: 0.06,
+                duration: 0.6,
+                ease: subtleEase
             },
         },
     };
@@ -45,39 +40,27 @@ const OurValue: React.FC = () => {
     const fadeUp: Variants = {
         hidden: { 
             opacity: 0, 
-            y: 50,
-            scale: 0.9,
-            filter: "blur(10px)"
+            y: 12
         },
         show: { 
             opacity: 1, 
             y: 0,
-            scale: 1,
-            filter: "blur(0px)",
             transition: { 
-                duration: 0.9, 
-                ease: easeOutCirc,
-                delay: 0.1
+                duration: 0.7, 
+                ease: subtleEase
             } 
         },
     };
 
     const scaleIn: Variants = {
         hidden: { 
-            opacity: 0, 
-            scale: 0.8,
-            rotateY: -20,
-            filter: "blur(8px)"
+            opacity: 0
         },
         show: {
             opacity: 1,
-            scale: 1,
-            rotateY: 0,
-            filter: "blur(0px)",
             transition: { 
-                duration: 1.0, 
-                ease: easeOutBack,
-                delay: 0.2
+                duration: 0.8, 
+                ease: subtleEase
             },
         },
     };
@@ -85,21 +68,14 @@ const OurValue: React.FC = () => {
     const buttonVariants: Variants = {
         hidden: { 
             opacity: 0, 
-            y: 40, 
-            scale: 0.7,
-            rotateX: 15,
-            filter: "blur(8px)"
+            y: 8
         },
         show: {
             opacity: 1,
             y: 0,
-            scale: 1,
-            rotateX: 0,
-            filter: "blur(0px)",
             transition: { 
-                duration: 0.8, 
-                ease: easeOutQuart,
-                delay: 0.3
+                duration: 0.6, 
+                ease: subtleEase
             },
         },
     };
@@ -129,9 +105,8 @@ const OurValue: React.FC = () => {
                     initial="hidden"
                     whileInView="show"
                     viewport={{ 
-                        once: false, 
-                        amount: 0.2,
-                        margin: "-100px 0px -100px 0px"
+                        once: true, 
+                        amount: 0.15
                     }}
                     variants={container}
                 >
@@ -191,7 +166,7 @@ const OurValue: React.FC = () => {
                                     priority
                                     quality={100}
                                     sizes="(max-width: 768px) 400px, (max-width: 1024px) 600px, (max-width: 1280px) 800px, 1290px"
-                                    className="object-contain"
+                                    className="object-contain rounded-lg"
                                     style={{
                                         objectPosition: "center",
                                     }}
@@ -204,12 +179,12 @@ const OurValue: React.FC = () => {
                             className="relative z-20 text-center mb-8 sm:mb-12 lg:mb-16"
                             variants={fadeUp}
                         >
-                            <motion.h2 
+                            <motion.h1 
                                 className="text-xl sm:text-2xl lg:text-3xl font-poppins font-semibold text-[#D9D9D9] mb-2 sm:mb-4"
                                 variants={fadeUp}
                             >
                                 Our Values
-                            </motion.h2>
+                            </motion.h1>
                         </motion.div>
 
                         {/* Values Grid */}
@@ -225,24 +200,23 @@ const OurValue: React.FC = () => {
                                 {firstRowValues.map((value) => (
                                     <motion.button
                                         key={value.id}
-                                        className="group relative w-[140px] h-[44px] sm:w-[160px] sm:h-[48px] lg:w-[177px] lg:h-[52px] rounded-md sm:rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-purple-500/25 border border-cyan-500/30 flex items-center justify-center touch-manipulation"
+                                        className="group relative w-[140px] h-[44px] sm:w-[160px] sm:h-[48px] lg:w-[177px] lg:h-[52px] rounded-md sm:rounded-lg transition-all duration-300 hover:scale-[1.02] border border-cyan-500/30 flex items-center justify-center touch-manipulation"
                                         style={{
                                             background: 'linear-gradient(94.93deg, #224D88 0%, #68248C 100%)'
                                         }}
                                         variants={buttonVariants}
                                         whileHover={{ 
-                                            scale: 1.08,
-                                            rotateY: 5,
-                                            transition: { duration: 0.3, ease: easeOutCubic }
+                                            scale: 1.02,
+                                            transition: { duration: 0.3, ease: subtleEase }
                                         }}
-                                        whileTap={{ scale: 0.95 }}
+                                        whileTap={{ scale: 0.99 }}
                                     >
                                         <span className="text-white font-medium text-xs sm:text-sm whitespace-nowrap px-1">
                                             {value.name}
                                         </span>
 
                                         {/* Glowing effect on hover */}
-                                        <div className="absolute inset-0 rounded-md sm:rounded-lg bg-gradient-to-r from-cyan-500/20 to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                                        <div className="absolute inset-0 rounded-md sm:rounded-lg bg-gradient-to-r from-cyan-500/20 to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
                                     </motion.button>
                                 ))}
                             </motion.div>
@@ -255,24 +229,23 @@ const OurValue: React.FC = () => {
                                 {secondRowValues.map((value) => (
                                     <motion.button
                                         key={value.id}
-                                        className="group relative w-[140px] h-[44px] sm:w-[160px] sm:h-[48px] lg:w-[177px] lg:h-[52px] rounded-md sm:rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-purple-500/25 border border-cyan-500/30 flex items-center justify-center touch-manipulation"
+                                        className="group relative w-[140px] h-[44px] sm:w-[160px] sm:h-[48px] lg:w-[177px] lg:h-[52px] rounded-md sm:rounded-lg transition-all duration-300 hover:scale-[1.02] border border-cyan-500/30 flex items-center justify-center touch-manipulation"
                                         style={{
                                             background: 'linear-gradient(94.93deg, #224D88 0%, #68248C 100%)'
                                         }}
                                         variants={buttonVariants}
                                         whileHover={{ 
-                                            scale: 1.08,
-                                            rotateY: 5,
-                                            transition: { duration: 0.3, ease: easeOutCubic }
+                                            scale: 1.02,
+                                            transition: { duration: 0.3, ease: subtleEase }
                                         }}
-                                        whileTap={{ scale: 0.95 }}
+                                        whileTap={{ scale: 0.99 }}
                                     >
                                         <span className="text-white font-medium text-xs sm:text-sm whitespace-nowrap px-1">
                                             {value.name}
                                         </span>
 
                                         {/* Glowing effect on hover */}
-                                        <div className="absolute inset-0 rounded-md sm:rounded-lg bg-gradient-to-r from-cyan-500/20 to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                                        <div className="absolute inset-0 rounded-md sm:rounded-lg bg-gradient-to-r from-cyan-500/20 to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
                                     </motion.button>
                                 ))}
                             </motion.div>
@@ -292,51 +265,6 @@ const OurValue: React.FC = () => {
                     </motion.div>
                 </motion.div>
             </div>
-
-            <style jsx>{`
-                /* Enhanced performance optimizations for animations */
-                .motion-element {
-                    will-change: transform, opacity, filter;
-                    transform: translateZ(0);
-                    backface-visibility: hidden;
-                    perspective: 1000px;
-                    contain: layout style paint;
-                }
-                
-                /* GPU acceleration for smoother animations */
-                .motion-element * {
-                    transform: translateZ(0);
-                    backface-visibility: hidden;
-                }
-                
-                /* Enhanced blur performance */
-                .motion-element img {
-                    image-rendering: optimizeQuality;
-                    image-rendering: -webkit-optimize-contrast;
-                }
-                
-                /* Reduce motion for users who prefer it */
-                @media (prefers-reduced-motion: reduce) {
-                    .motion-element {
-                        animation: none !important;
-                        transition: none !important;
-                        filter: none !important;
-                    }
-                    
-                    .motion-element * {
-                        animation: none !important;
-                        transition: none !important;
-                        filter: none !important;
-                    }
-                }
-                
-                /* High refresh rate optimization */
-                @media (min-resolution: 120dpi) {
-                    .motion-element {
-                        will-change: auto;
-                    }
-                }
-            `}</style>
         </div>
     );
 };

@@ -16,85 +16,80 @@ const BlogIntroSection = () => {
     // ANIMATION VARIANTS
     // ========================================
 
-    // Main container animation - controls overall timing
+    // Main container animation - tối ưu
     const container: Variants = {
         hidden: { opacity: 0 },
         show: {
             opacity: 1,
             transition: {
                 when: "beforeChildren",
-                staggerChildren: 0.08,
-                delayChildren: 0.02,
-                duration: 0.6,
+                staggerChildren: 0.06,
+                duration: 0.3,
                 ease: easeOutCubic
             },
         },
     };
 
-    // Fade up animation for text elements
+    // Fade up animation - tối ưu
     const fadeUp: Variants = {
         hidden: {
             opacity: 0,
-            y: 20,
+            y: 15,
         },
         show: {
             opacity: 1,
             y: 0,
             transition: {
-                duration: 0.7,
-                ease: easeOutCubic,
-                delay: 0.05
+                duration: 0.4,
+                ease: easeOutCubic
             }
         },
     };
 
-    // Slide from left animation for images
+    // Slide from left - tối ưu
     const slideLeft: Variants = {
         hidden: {
             opacity: 0,
-            x: -20,
+            x: -15,
         },
         show: {
             opacity: 1,
             x: 0,
             transition: {
-                duration: 0.8,
-                ease: easeOutCubic,
-                delay: 0.1
+                duration: 0.4,
+                ease: easeOutCubic
             },
         },
     };
 
-    // Slide up animation for cards
+    // Slide up for cards - tối ưu
     const slideUpCard: Variants = {
         hidden: {
             opacity: 0,
-            y: 20,
+            y: 15,
         },
         show: {
             opacity: 1,
             y: 0,
             transition: {
-                duration: 0.8,
-                ease: easeOutCubic,
-                delay: 0.12
+                duration: 0.4,
+                ease: easeOutCubic
             },
         },
     };
 
-    // Slide from right animation for images
+    // Slide from right - tối ưu
     const slideRight: Variants = {
         hidden: {
             opacity: 0,
-            x: 20,
+            x: 15,
         },
         show: {
             opacity: 1,
             x: 0,
             transition: {
-                duration: 0.8,
-                ease: easeOutCubic,
-                delay: 0.1
+                duration: 0.4,
+                ease: easeOutCubic
             },
         },
     };
@@ -164,13 +159,7 @@ const BlogIntroSection = () => {
                         variants={slideLeft}
                         className="w-full lg:w-1/2 px-1 sm:px-2 md:px-0"
                     >
-                        <motion.div
-                            className="relative group w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-none mx-auto lg:mx-0"
-                            whileHover={{
-                                scale: 1.02,
-                                transition: { duration: 0.3, ease: easeOutCubic }
-                            }}
-                        >
+                        <div className="relative group w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-none mx-auto lg:mx-0">
                             <Image
                                 src="/image/blog/section-blog-1.png"
                                 alt="NFT"
@@ -178,8 +167,8 @@ const BlogIntroSection = () => {
                                 height={494}
                                 className="rounded-xl sm:rounded-2xl md:rounded-3xl w-full h-auto"
                             />
-                            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                        </motion.div>
+                            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                        </div>
                     </motion.div>
                 </motion.div>
 
@@ -213,7 +202,7 @@ const BlogIntroSection = () => {
                                 className="rounded-xl sm:rounded-2xl md:rounded-3xl w-full h-auto"
                                 style={{ objectFit: "cover" }}
                             />
-                            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                         </motion.div>
                     </motion.div>
 
@@ -280,7 +269,7 @@ const BlogIntroSection = () => {
                                 height={494}
                                 className="rounded-xl sm:rounded-2xl md:rounded-3xl w-full h-auto"
                             />
-                            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                         </motion.div>
                     </motion.div>
                 </motion.div>
@@ -315,7 +304,7 @@ const BlogIntroSection = () => {
                                 className="rounded-xl sm:rounded-2xl md:rounded-3xl w-full h-auto"
                                 style={{ objectFit: "cover" }}
                             />
-                            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                         </motion.div>
                     </motion.div>
 
@@ -382,7 +371,7 @@ const BlogIntroSection = () => {
                                 height={494}
                                 className="rounded-xl sm:rounded-2xl md:rounded-3xl w-full h-auto"
                             />
-                            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                         </motion.div>
                     </motion.div>
                 </motion.div>
@@ -417,7 +406,7 @@ const BlogIntroSection = () => {
                                 className="rounded-xl sm:rounded-2xl md:rounded-3xl w-full h-auto"
                                 style={{ objectFit: "cover" }}
                             />
-                            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                         </motion.div>
                     </motion.div>
 
@@ -484,7 +473,7 @@ const BlogIntroSection = () => {
                                 height={494}
                                 className="rounded-xl sm:rounded-2xl md:rounded-3xl w-full h-auto"
                             />
-                            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                         </motion.div>
                     </motion.div>
                 </motion.div>
@@ -519,7 +508,7 @@ const BlogIntroSection = () => {
                                 className="rounded-xl sm:rounded-2xl md:rounded-3xl w-full h-auto"
                                 style={{ objectFit: "cover" }}
                             />
-                            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                         </motion.div>
                     </motion.div>
 
@@ -589,7 +578,7 @@ const BlogIntroSection = () => {
                                 height={494}
                                 className="rounded-xl sm:rounded-2xl md:rounded-3xl w-full h-auto"
                             />
-                            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                         </motion.div>
                     </motion.div>
                 </motion.div>
@@ -624,7 +613,7 @@ const BlogIntroSection = () => {
                                 className="rounded-xl sm:rounded-2xl md:rounded-3xl w-full h-auto"
                                 style={{ objectFit: "cover" }}
                             />
-                            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                         </motion.div>
                     </motion.div>
 
@@ -649,59 +638,6 @@ const BlogIntroSection = () => {
                     </motion.div>
                 </motion.div>
             </motion.div>
-
-
-            {/* ========================================
-          STYLES SECTION
-          ======================================== */}
-            <style jsx>{`
-        .scrollbar-hide {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-        .scrollbar-hide::-webkit-scrollbar {
-          display: none;
-        }
-        
-        /* Gentle performance optimizations for animations */
-        .motion-element {
-          will-change: transform, opacity;
-          transform: translateZ(0);
-          backface-visibility: hidden;
-        }
-        
-        /* Subtle GPU acceleration for smoother animations */
-        .motion-element * {
-          transform: translateZ(0);
-          backface-visibility: hidden;
-        }
-        
-        /* Smooth scrolling with momentum */
-        html {
-          scroll-behavior: smooth;
-          scroll-padding-top: 80px;
-        }
-        
-        /* Optimized image rendering */
-        .motion-element img {
-          image-rendering: optimizeQuality;
-        }
-        
-        /* Reduce motion for users who prefer it */
-        @media (prefers-reduced-motion: reduce) {
-          .motion-element {
-            animation: none !important;
-            transition: none !important;
-            filter: none !important;
-          }
-          
-          .motion-element * {
-            animation: none !important;
-            transition: none !important;
-            filter: none !important;
-          }
-        }
-      `}</style>
         </section>
     );
 };

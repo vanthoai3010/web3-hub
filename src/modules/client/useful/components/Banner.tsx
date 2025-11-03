@@ -1,30 +1,30 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
-import type { Variants } from "framer-motion";
+import { OptimizedMotionDiv, OptimizedMotionH1, OptimizedMotionP, OptimizedMotionButton } from "@/common/components/OptimizedMotion";
+import type { Variants } from "motion/react";
 import { usePathname } from "next/navigation";
 
 const Banner = () => {
   const pathname = usePathname();
   const easingStandard = [0.39, 0.575, 0.565, 1] as const;
 
-  // Container cho phép animation tuần tự các phần tử con
+  // Container cho phép animation tuần tự các phần tử con - tối ưu
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
-      transition: { when: "beforeChildren", staggerChildren: 0.12 },
+      transition: { when: "beforeChildren", staggerChildren: 0.08 }, // Giảm từ 0.12 xuống 0.08
     },
   };
 
-  // Animation mượt cho text
+  // Animation mượt cho text - tối ưu
   const fadeInUp: Variants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 0, y: 20 }, // Giảm từ 30 xuống 20
     show: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.7, ease: easingStandard },
+      transition: { duration: 0.4, ease: easingStandard }, // Giảm từ 0.7 xuống 0.4
     },
   };
 
@@ -62,14 +62,14 @@ const Banner = () => {
 
 
                   {/* Content */}
-      <motion.div
+      <OptimizedMotionDiv
         initial="hidden"
         animate="show"
         variants={containerVariants}
         className="absolute inset-0 z-10 w-full flex flex-col items-center justify-center text-center px-4 sm:px-6 md:px-8 lg:px-12 max-w-5xl mx-auto"
       >
                 {/* Main Title */}
-        <motion.h1
+        <OptimizedMotionH1
           variants={fadeInUp}
           className="text-white text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-3 sm:mb-4 md:mb-6 leading-tight md:leading-none"
         >
@@ -79,24 +79,24 @@ const Banner = () => {
           </span>
           <br />
           Future
-        </motion.h1>
+        </OptimizedMotionH1>
 
                 {/* Description */}
-        <motion.p
+        <OptimizedMotionP
           variants={fadeInUp}
           className="text-white/90 text-xs xs:text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl max-w-xs xs:max-w-md sm:max-w-2xl md:max-w-3xl lg:max-w-4xl mb-4 sm:mb-6 md:mb-8 px-2 leading-relaxed"
         >
           Welcome to Useful, your gateway to the world of Web3. Here, we curate and analyze groundbreaking services and applications, helping you understand the trends and harness the power of decentralized technology.
-        </motion.p>
+        </OptimizedMotionP>
 
                 {/* CTA Button */}
-        <motion.button
+        <OptimizedMotionButton
           variants={fadeInUp}
           className="bg-gradient-to-r from-[#DE631F] to-[#B72096B0] hover:from-orange-600 hover:to-pink-600 active:scale-95 text-white font-semibold px-5 xs:px-6 sm:px-8 md:px-10 py-2.5 xs:py-3 sm:py-4 rounded-lg text-xs xs:text-sm sm:text-base md:text-lg transition-all duration-300 shadow-lg hover:shadow-xl md:hover:scale-105 touch-manipulation"
         >
           Start Exploring
-        </motion.button>
-      </motion.div>
+        </OptimizedMotionButton>
+      </OptimizedMotionDiv>
     </section>
   );
 };

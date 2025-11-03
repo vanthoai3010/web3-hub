@@ -13,6 +13,9 @@ const FormLogin = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const easingStandard = [0.39, 0.575, 0.565, 1] as const;
 
   // Container cho phép animation tuần tự các phần tử con
@@ -34,10 +37,64 @@ const FormLogin = () => {
     },
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle login logic here
-    console.log("Login with:", { email, password });
+    setIsLoading(true);
+    setError("");
+    setSuccess("");
+
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 30000);
+
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/login`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email,
+          password,
+        }),
+        signal: controller.signal,
+      });
+
+      clearTimeout(timeoutId);
+
+      let data;
+      const contentType = response.headers.get('content-type');
+      if (contentType && contentType.includes('application/json')) {
+        data = await response.json();
+      } else {
+        const text = await response.text();
+        data = { message: text };
+      }
+
+      if (!response.ok) {
+        throw new Error(data.message || `Login failed with status ${response.status}`);
+      }
+
+      // Success - tokens are automatically saved in HTTP-only cookies
+      setSuccess('Login successful! Redirecting...');
+      
+      // Redirect after 1.5 seconds
+      setTimeout(() => {
+        window.location.href = '/';
+      }, 1500);
+      
+    } catch (err) {
+      if (err instanceof Error) {
+        if (err.name === 'AbortError') {
+          setError('Request timeout. Please try again.');
+        } else {
+          setError(err.message || 'An error occurred during login');
+        }
+      } else {
+        setError('An error occurred during login');
+      }
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleGoogleLogin = () => {
@@ -130,16 +187,41 @@ const FormLogin = () => {
             </div>
           </div>
 
+          {/* Success Message */}
+          {success && (
+            <motion.div 
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-green-400 text-xs sm:text-sm bg-green-900/20 border border-green-500/50 rounded-lg px-3 py-2 flex items-center gap-2"
+            >
+              <IconifyIcon icon="mdi:check-circle" width={18} height={18} />
+              {success}
+            </motion.div>
+          )}
+
+          {/* Error Message */}
+          {error && (
+            <motion.div 
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-red-400 text-xs sm:text-sm bg-red-900/20 border border-red-500/50 rounded-lg px-3 py-2 flex items-center gap-2"
+            >
+              <IconifyIcon icon="mdi:alert-circle" width={18} height={18} />
+              {error}
+            </motion.div>
+          )}
+
           {/* Sign In Button */}
           <div className="flex justify-start">
             <motion.button
               type="submit"
+              disabled={isLoading}
               variants={fadeInUp}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="w-full max-w-md h-[36px] sm:h-[40px] bg-gradient-to-r from-[#6D36B3] to-[#2A4FA8] rounded-lg text-white text-sm sm:text-base font-medium hover:bg-gradient-to-r hover:from-[#6d4dd4] hover:to-[#4c7fe7] transition-all"
+              className="w-full max-w-md h-[36px] sm:h-[40px] bg-gradient-to-r from-[#6D36B3] to-[#2A4FA8] rounded-lg text-white text-sm sm:text-base font-medium hover:bg-gradient-to-r hover:from-[#6d4dd4] hover:to-[#4c7fe7] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              SIGN IN
+              {isLoading ? 'SIGNING IN...' : 'SIGN IN'}
             </motion.button>
           </div>
 

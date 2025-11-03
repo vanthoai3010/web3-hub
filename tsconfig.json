@@ -8,6 +8,7 @@
     ],
     "allowJs": true,
     "skipLibCheck": true,
+    // Bật strict checking để đảm bảo type safety
     "strict": true,
     "noEmit": true,
     "esModuleInterop": true,

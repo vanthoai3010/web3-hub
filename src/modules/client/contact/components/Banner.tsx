@@ -38,7 +38,7 @@ const Banner = () => {
             <motion.div
                 initial="hidden"
                 whileInView="show"
-                viewport={{ once: false, amount: 0.3, margin: "-40px 0px -40px 0px" }}
+                viewport={{ once: true, amount: 0.3, margin: "-40px 0px -40px 0px" }}
                 variants={fadeIn}
                 className="absolute bottom-0 left-[-8px] sm:left-0 sm:ml-6 md:ml-8 z-10 w-[52%] sm:w-[46%] md:w-[42%] lg:w-[38%] xl:w-[36%] pointer-events-none"
             >
@@ -56,7 +56,7 @@ const Banner = () => {
             <motion.h1
                 initial="hidden"
                 whileInView="show"
-                viewport={{ once: false, amount: 0.3, margin: "-40px 0px -40px 0px" }}
+                viewport={{ once: true, amount: 0.3, margin: "-40px 0px -40px 0px" }}
                 variants={fadeIn}
                 className="relative z-20 text-white font-bold text-[1.6rem] sm:text-4xl md:text-5xl lg:text-6xl text-center px-2"
                 style={{

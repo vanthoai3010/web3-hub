@@ -39,7 +39,7 @@ const ContactIntroSection = () => {
       <motion.div
         initial="hidden"
         whileInView="show"
-        viewport={{ once: false, amount: 0.3, margin: "-40px 0px -40px 0px" }}
+        viewport={{ once: true, amount: 0.3, margin: "-40px 0px -40px 0px" }}
         variants={fadeInUp}
         className="relative z-10 w-full max-w-4xl px-2 sm:px-4 text-white"
       >

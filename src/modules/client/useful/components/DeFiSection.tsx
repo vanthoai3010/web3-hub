@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-import type { Variants } from "framer-motion";
+import { OptimizedMotionDiv } from "@/common/components/OptimizedMotion";
+import type { Variants } from "motion/react";
 import IconifyIcon from "@/modules/client/common/components/IconifyIcon";
 
 
@@ -147,49 +147,48 @@ const DeFiSection = () => {
     // ========================================
 
     // Main container animation - controls overall timing
+    // Sử dụng optimized container từ OptimizedMotion
     const container: Variants = {
         hidden: { opacity: 0 },
         show: {
             opacity: 1,
             transition: {
                 when: "beforeChildren",
-                staggerChildren: 0.15,
-                delayChildren: 0.1,
-                duration: 0.5,
+                staggerChildren: 0.08, // Giảm từ 0.15 xuống 0.08
+                delayChildren: 0.05, // Giảm từ 0.1 xuống 0.05
+                duration: 0.3, // Giảm từ 0.5 xuống 0.3
                 ease: easeOutCubic
             },
         },
     };
 
-    // Fade up animation for title
+    // Fade up animation for title - tối ưu
     const fadeUpTitle: Variants = {
         hidden: {
             opacity: 0,
-            y: 30,
+            y: 20, // Giảm từ 30 xuống 20
         },
         show: {
             opacity: 1,
             y: 0,
             transition: {
-                duration: 0.8,
+                duration: 0.4, // Giảm từ 0.8 xuống 0.4
                 ease: easeOutCubic,
             }
         },
     };
 
-    // Slide up animation for cards with subtle effect
+    // Slide up animation for cards - tối ưu (bỏ scale để tránh reflow)
     const slideUpCard: Variants = {
         hidden: {
             opacity: 0,
-            y: 40,
-            scale: 0.95,
+            y: 30, // Giảm từ 40 xuống 30
         },
         show: {
             opacity: 1,
             y: 0,
-            scale: 1,
             transition: {
-                duration: 0.6,
+                duration: 0.4, // Giảm từ 0.6 xuống 0.4
                 ease: easeOutCubic,
             },
         },
@@ -213,16 +212,16 @@ const DeFiSection = () => {
           ======================================== */}
             <div className="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-12 motion-element py-16 sm:py-20 md:py-24">
                 {categories.map((category) => (
-                    <motion.div
+                    <OptimizedMotionDiv
                         key={category.id}
                         initial="hidden"
                         whileInView="show"
-                        viewport={{ once: false, amount: 0.2 }}
+                        viewport={{ once: true, amount: 0.15 }} // Thay đổi once: true và giảm amount
                         variants={container}
                         className="mb-20 sm:mb-24 md:mb-32 last:mb-0"
                     >
                         {/* Header Section */}
-                        <motion.div 
+                        <OptimizedMotionDiv 
                             variants={fadeUpTitle} 
                             className="text-center mb-12 sm:mb-16"
                         >
@@ -233,7 +232,7 @@ const DeFiSection = () => {
                             <p className="text-[#FFFFFFCC] text-base sm:text-lg md:text-xl">
                                 {category.subtitle}
                             </p>
-                        </motion.div>
+                        </OptimizedMotionDiv>
 
                         {/* Cards Grid */}
                         <div className={`grid gap-6 sm:gap-8 ${
@@ -244,11 +243,11 @@ const DeFiSection = () => {
                                 : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
                         }`}>
                             {category.cards.map((card, cardIndex) => (
-                                <motion.div
+                                <OptimizedMotionDiv
                                     key={card.id}
                                     initial="hidden"
                                     whileInView="show"
-                                    viewport={{ once: false, amount: 0.3 }}
+                                    viewport={{ once: true, amount: 0.15 }} // Thay đổi once: true
                                     variants={slideUpCard}
                                     transition={{ delay: cardIndex * 0.1 }}
                                     className={`w-full max-w-[390px] h-[362px] ${category.cards.length >= 3 ? 'mx-auto' : ''} bg-gradient-to-br from-[#161342] to-[#06001D] border ${
@@ -285,64 +284,12 @@ const DeFiSection = () => {
                                             ))}
                                         </div>
                                     </div>
-                                </motion.div>
+                                </OptimizedMotionDiv>
                             ))}
                         </div>
-                    </motion.div>
+                    </OptimizedMotionDiv>
                 ))}
             </div>
-
-            {/* ========================================
-          STYLES SECTION
-          ======================================== */}
-            <style jsx>{`
-        .scrollbar-hide {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-        .scrollbar-hide::-webkit-scrollbar {
-          display: none;
-        }
-        
-        /* Gentle performance optimizations for animations */
-        .motion-element {
-          will-change: transform, opacity;
-          transform: translateZ(0);
-          backface-visibility: hidden;
-        }
-        
-        /* Subtle GPU acceleration for smoother animations */
-        .motion-element * {
-          transform: translateZ(0);
-          backface-visibility: hidden;
-        }
-        
-        /* Smooth scrolling with momentum */
-        html {
-          scroll-behavior: smooth;
-          scroll-padding-top: 80px;
-        }
-        
-        /* Optimized image rendering */
-        .motion-element img {
-          image-rendering: optimizeQuality;
-        }
-        
-        /* Reduce motion for users who prefer it */
-        @media (prefers-reduced-motion: reduce) {
-          .motion-element {
-            animation: none !important;
-            transition: none !important;
-            filter: none !important;
-          }
-          
-          .motion-element * {
-            animation: none !important;
-            transition: none !important;
-            filter: none !important;
-          }
-        }
-      `}</style>
         </section>
     );
 };

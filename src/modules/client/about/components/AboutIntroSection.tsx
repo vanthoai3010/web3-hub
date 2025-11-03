@@ -14,9 +14,8 @@ const AboutIntroSection = () => {
       opacity: 1,
       transition: { 
         when: "beforeChildren", 
-        staggerChildren: 0.08,
-        delayChildren: 0.02,
-        duration: 0.6,
+        staggerChildren: 0.06,
+        duration: 0.3,
         ease: easeOutCubic
       },
     },
@@ -25,15 +24,14 @@ const AboutIntroSection = () => {
   const fadeUp: Variants = {
     hidden: { 
       opacity: 0, 
-      y: 20,
+      y: 15,
     },
     show: { 
       opacity: 1, 
       y: 0,
       transition: { 
-        duration: 0.7, 
-        ease: easeOutCubic,
-        delay: 0.05
+        duration: 0.4, 
+        ease: easeOutCubic
       } 
     },
   };
@@ -41,15 +39,14 @@ const AboutIntroSection = () => {
   const slideLeft: Variants = {
     hidden: { 
       opacity: 0, 
-      x: -20, 
+      x: -15, 
     },
     show: {
       opacity: 1,
       x: 0,
       transition: { 
-        duration: 0.8, 
-        ease: easeOutCubic,
-        delay: 0.1
+        duration: 0.4, 
+        ease: easeOutCubic
       },
     },
   };
@@ -57,15 +54,14 @@ const AboutIntroSection = () => {
   const slideUpCard: Variants = {
     hidden: { 
       opacity: 0, 
-      y: 20, 
+      y: 15, 
     },
     show: {
       opacity: 1,
       y: 0,
       transition: { 
-        duration: 0.8, 
-        ease: easeOutCubic,
-        delay: 0.12
+        duration: 0.4, 
+        ease: easeOutCubic
       },
     },
   };
@@ -73,15 +69,14 @@ const AboutIntroSection = () => {
   const slideRight: Variants = {
     hidden: { 
       opacity: 0, 
-      x: 20, 
+      x: 15, 
     },
     show: {
       opacity: 1,
       x: 0,
       transition: { 
-        duration: 0.8, 
-        ease: easeOutCubic,
-        delay: 0.1
+        duration: 0.4, 
+        ease: easeOutCubic
       },
     },
   };
@@ -112,9 +107,8 @@ const AboutIntroSection = () => {
         initial="hidden"
         whileInView="show"
         viewport={{ 
-          once: false, 
-          amount: 0.2,
-          margin: "-50px 0px -50px 0px"
+          once: true, 
+          amount: 0.15
         }}
         variants={container}
         className="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-12 motion-element"
@@ -149,7 +143,7 @@ const AboutIntroSection = () => {
         <motion.div
           initial="hidden"
           whileInView="show"
-          viewport={{ once: false, amount: 0.3, margin: "-40px 0px -40px 0px" }}
+          viewport={{ once: true, amount: 0.2 }}
           variants={container}
           className="relative flex flex-col lg:flex-row items-start lg:items-center justify-center gap-6 sm:gap-8 lg:gap-10 mb-6 sm:mb-8 md:mb-10 lg:mb-12"
         >
@@ -172,7 +166,7 @@ const AboutIntroSection = () => {
               We are committed to bringing the best and brightest minds in the industry to one location to help drive innovation and growth.
               With that in mind, we have brought together resources and services from Web3 to help you explore, learn, and connect.
               Our website features a wealth of information on various Web3 topics, including Web3 Apps/Dapps, Web3 Courses, Web3 Domains, Web3 Gaming, and Web3 Jobs.
-              We also offer a Web3 blog and news section to keep you updated on the latest developments in the Web3 space.
+              We also offer a range of other services to help you get the most out of your Web3 journey, including free AI prompts from talented prompt engineers, top AI tool recommendations, and more.
             </p>
           </motion.div>
 
@@ -185,7 +179,7 @@ const AboutIntroSection = () => {
               className="relative group w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-none mx-auto lg:mx-0"
               whileHover={{ 
                 scale: 1.02, 
-                transition: { duration: 0.3, ease: easeOutCubic }
+                transition: { duration: 0.2, ease: easeOutCubic }
               }}
             >
               <Image
@@ -195,7 +189,7 @@ const AboutIntroSection = () => {
                 height={494}
                 className="rounded-xl sm:rounded-2xl md:rounded-3xl w-full h-auto"
               />
-              <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </motion.div>
           </motion.div>
         </motion.div>
@@ -205,7 +199,7 @@ const AboutIntroSection = () => {
         <motion.div
           initial="hidden"
           whileInView="show"
-          viewport={{ once: false, amount: 0.3, margin: "-40px 0px -40px 0px" }}
+          viewport={{ once: true, amount: 0.2 }}
           variants={container}
           className="relative flex flex-col mt-12 sm:mt-16 md:mt-20 lg:flex-row items-center justify-center gap-6 sm:gap-8 lg:gap-10 mb-8 sm:mb-12 md:mb-16 lg:mb-20"
         >
@@ -214,13 +208,7 @@ const AboutIntroSection = () => {
             variants={slideLeft} 
             className="w-full lg:w-1/2 px-1 sm:px-2 md:px-0"
           >
-            <motion.div 
-              className="relative group w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-none mx-auto lg:mx-0"
-              whileHover={{ 
-                scale: 1.02, 
-                transition: { duration: 0.3, ease: easeOutCubic }
-              }}
-            >
+            <div className="relative group w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-none mx-auto lg:mx-0">
               <Image
                 src="/image/home/section-1.png"
                 alt="Web3 Concept Illustration"
@@ -229,8 +217,8 @@ const AboutIntroSection = () => {
                 className="rounded-xl sm:rounded-2xl md:rounded-3xl w-full h-auto"
                 style={{ objectFit: "cover" }}
               />
-              <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            </motion.div>
+              <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            </div>
           </motion.div>
 
           {/* Right: Text Card */}
@@ -255,7 +243,7 @@ const AboutIntroSection = () => {
         <motion.div
           initial="hidden"
           whileInView="show"
-          viewport={{ once: false, amount: 0.3, margin: "-40px 0px -40px 0px" }}
+          viewport={{ once: true, amount: 0.2 }}
           variants={container}
           className="relative flex flex-col lg:flex-row items-center justify-center gap-6 sm:gap-8 lg:gap-10 mb-6 sm:mb-8 md:mb-10 lg:mb-12"
         >
@@ -277,13 +265,7 @@ const AboutIntroSection = () => {
             variants={slideRight} 
             className="w-full lg:w-1/2 px-1 sm:px-2 md:px-0"
           >
-            <motion.div 
-              className="relative group w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-none mx-auto lg:mx-0"
-              whileHover={{ 
-                scale: 1.02, 
-                transition: { duration: 0.3, ease: easeOutCubic }
-              }}
-            >
+            <div className="relative group w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-none mx-auto lg:mx-0">
               <Image
                 src="/image/about/about-commit.png"
                 alt="About Us"
@@ -291,63 +273,13 @@ const AboutIntroSection = () => {
                 height={494}
                 className="rounded-xl sm:rounded-2xl md:rounded-3xl w-full h-auto"
               />
-              <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            </motion.div>
+              <div className="absolute inset-0 rounded-xl sm:rounded-2xl md:rounded-3xl bg-gradient-to-t from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            </div>
           </motion.div>
         </motion.div>
 
 
       </motion.div>
-
-      <style jsx>{`
-        .scrollbar-hide {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-        .scrollbar-hide::-webkit-scrollbar {
-          display: none;
-        }
-        
-        /* Gentle performance optimizations for animations */
-        .motion-element {
-          will-change: transform, opacity;
-          transform: translateZ(0);
-          backface-visibility: hidden;
-        }
-        
-        /* Subtle GPU acceleration for smoother animations */
-        .motion-element * {
-          transform: translateZ(0);
-          backface-visibility: hidden;
-        }
-        
-        /* Smooth scrolling with momentum */
-        html {
-          scroll-behavior: smooth;
-          scroll-padding-top: 80px;
-        }
-        
-        /* Optimized image rendering */
-        .motion-element img {
-          image-rendering: optimizeQuality;
-        }
-        
-        /* Reduce motion for users who prefer it */
-        @media (prefers-reduced-motion: reduce) {
-          .motion-element {
-            animation: none !important;
-            transition: none !important;
-            filter: none !important;
-          }
-          
-          .motion-element * {
-            animation: none !important;
-            transition: none !important;
-            filter: none !important;
-          }
-        }
-        
-      `}</style>
     </section>
   );
 };
